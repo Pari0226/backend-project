@@ -103,7 +103,7 @@
     </form>
     <script>
         if (localStorage.getItem('accessToken')){
-            window.location.href='http://127.0.0.1:5500/blog-frontend/';
+            window.location.href='./index.html';
         }
         
         let loginForm= document.getElementById('loginForm').addEventListener("submit",async(e)=>{
@@ -136,12 +136,15 @@
                 let baseUrl ='http://localhost:9000'
                 let loginInfo =  await fetch(baseUrl+'/api/user/login',{
                     method:"POST",
+                    credentials:"include",
                     body:JSON.stringify(payload),
                     headers:{
                         "Content-Type":"application/json"
                     }
                 })
                 let loginRes = await loginInfo.json();
+               
+
                 if(loginInfo.status != 200){
                     document.getElementById('login-error').innerText = loginRes.message;
                     document.getElementById('loginButton').innerText ="Log In"
@@ -151,8 +154,6 @@
                     document.getElementById('login-success').innerText = loginRes.message;
                     localStorage.setItem('accessToken',loginRes.accessToken) // setting session
                     window.location.href= window.location.href;
-
-
                 }
 
 

@@ -6,7 +6,7 @@ env.config()
 
 export  async function createJwtToken (payload){
     payload.type='access';
-    let token = await jwt.sign(payload,process.env.JWT_SECRET,{expiresIn:'15m'})
+    let token = await jwt.sign(payload,process.env.JWT_SECRET,{expiresIn:'1m'})
     return token;
 }
 

@@ -9,7 +9,7 @@ env.config()
 
 
 const corsOptions = {
-  origin: 'http://127.0.0.1:5500', // Your frontend URL
+  origin: ['http://localhost:5500', 'http://127.0.0.1:5500'], // Your frontend URL
   methods: 'GET,POST,PUT,DELETE',  // Allowed HTTP methods
   allowedHeaders: 'Content-Type,Authorization',
   credentials: true
@@ -35,7 +35,8 @@ app.use('/api/user',userRoute)
 
 ConnectDB();
 
-app.listen(process.env.PORT,()=>{
+app.listen(process.env.PORT,(req,res)=>{
+  console.log(req?.cookies.refreshToken)
     console.log(`server is running at http://localhost:${process.env.PORT} `)
 })
 
