@@ -1,3 +1,4 @@
+
 let baseUrl="http://localhost:5500/blog-frontend/";
 let backendUrl = 'http://localhost:9000/api/'
 async function checkLoginInfo(status){
@@ -32,4 +33,50 @@ async function checkLoginInfo(status){
             window.location.href=baseUrl+'login.html'
         }
     }
+}
+
+
+
+function AuthCheck(){
+    // check user is logged in or not 
+    let accessToken = localStorage.getItem('accessToken');
+    if(accessToken){
+       let auth= document.getElementsByClassName('checkAuth');
+       Array.from(auth).forEach((ele)=>{
+            ele.style.display="block"
+       })
+        document.getElementById('notLoggedIn').style.display = "none"
+        document.getElementById('loggedIn').style.display = "block"
+
+    }else{
+        document.getElementById('notLoggedIn').style.display = "block"
+        document.getElementById('loggedIn').style.display = "none"
+
+    }
+}
+
+
+ async function logout(){
+    try{
+        let result=   await  fetch(backendUrl + 'user/logout',{
+            method:"GET",
+            credentials:"include",
+            headers:{
+                Authorization : `Bearer ${localStorage.getItem("accessToken")}`,
+                "Content-type" :"application/json"   
+            }
+        })
+        const res = await result.json();
+        // remove accesstoken from the frontend
+        localStorage.removeItem("accessToken");
+        setTimeout(()=>{
+            alert(res.message);
+            window.location.reload();
+        },1000)
+       
+        
+    }catch(err){
+        console.log(err);
+    }
+     
 }

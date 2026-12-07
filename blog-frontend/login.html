@@ -1,170 +1,527 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f4f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-    .login-card {
-      background: #ffffff;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 360px;
-    }
-    .login-card h2 {
-      margin-top: 0;
-      margin-bottom: 1.5rem;
-      text-align: center;
-      color: #333;
-    }
-    .form-group {
-      margin-bottom: 1rem;
-    }
-    .form-group label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-weight: 500;
-      color: #555;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 0.6rem;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      box-sizing: border-box;
-      font-size: 1rem;
-    }
-    .form-options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.875rem;
-      margin-bottom: 1.5rem;
-    }
-    .error{
-        color: red;
-    }
-    .form-options a {
-      color: #0066cc;
-      text-decoration: none;
-    }
-    button {
-      width: 100%;
-      padding: 0.75rem;
-      background-color: #0066cc;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .success{
-        color:green
-    }
-    button:hover {
-      background-color: #0052a3;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARI - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f4f6fb;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .main-header {
+            background: #fff;
+            padding: 16px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            font-size: 27px;
+            font-weight: 800;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .header-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Authentication visibility */
+        .checkAuth,
+        #loggedIn {
+            display: none;
+        }
+
+        /* Login Layout */
+        .containercard {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+        }
+
+        .login-card h2 {
+            font-size: 28px;
+            text-align: center;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error {
+            display: block;
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .success {
+            display: block;
+            color: #16a34a;
+            font-size: 13px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .form-footer {
+            margin-top: 22px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .navbar-nav {
+                gap: 15px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-  <div class="login-card">
-    <h2>Sign In</h2>
-    <form action="/login" method="POST" id="loginForm">
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email"  autocomplete="email">
-        <span id="email-error" class="error"></span>
-      </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password"  autocomplete="current-password">
-                <span id="password-error" class="error"></span>
+    <!-- Header -->
+    <header class="main-header">
 
-      </div>
-      
-      <button type="submit" id="loginButton">Log In</button>
-                      <span id="login-error" class="error"></span>
-                    <span id="login-success" class="success"></span>
+        <nav class="navbar">
+
+            <a class="navbar-brand" href="./index.html">
+                PARI.
+            </a>
+
+            <ul class="navbar-nav">
+
+                <li class="checkAuth">
+                    <a class="nav-link" href="./index.html">
+                        ALL BLOGS
+                    </a>
+                </li>
+
+                <li class="checkAuth">
+                    <a class="nav-link" href="./add-blog.html">
+                        ADD BLOGS
+                    </a>
+                </li>
+
+            </ul>
+
+            <div id="loggedIn">
+                <button class="header-btn" id="logoutButton">
+                    Logout
+                </button>
+            </div>
+
+            <div id="notLoggedIn">
+                <a href="./login.html" class="header-btn">
+                    Login
+                </a>
+            </div>
+
+        </nav>
+
+    </header>
 
 
-    </form>
+    <!-- Login Section -->
+    <main class="containercard">
+
+        <div class="login-card">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="login-subtitle">
+                Sign in to continue to your account
+            </p>
+
+            <form id="loginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                    >
+
+                    <span id="email-error" class="error"></span>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+
+                    <span id="password-error" class="error"></span>
+
+                </div>
+
+
+                <button type="submit" id="loginButton" class="login-button">
+                    Sign In
+                </button>
+
+                <span id="login-error" class="error"></span>
+
+                <span id="login-success" class="success"></span>
+
+            </form>
+
+            <div class="form-footer">
+                Secure Login | PARI Blog Platform
+            </div>
+
+        </div>
+
+    </main>
+
+
     <script>
-        if (localStorage.getItem('accessToken')){
-            window.location.href='./index.html';
+
+        // =====================================
+        // AUTH CHECK
+        // =====================================
+
+        function AuthCheck() {
+
+            const accessToken = localStorage.getItem('accessToken');
+
+            const authElements = document.querySelectorAll('.checkAuth');
+
+            const loggedIn = document.getElementById('loggedIn');
+
+            const notLoggedIn = document.getElementById('notLoggedIn');
+
+            if (accessToken) {
+
+                authElements.forEach(element => {
+                    element.style.display = 'block';
+                });
+
+                loggedIn.style.display = 'block';
+
+                notLoggedIn.style.display = 'none';
+
+            } else {
+
+                authElements.forEach(element => {
+                    element.style.display = 'none';
+                });
+
+                loggedIn.style.display = 'none';
+
+                notLoggedIn.style.display = 'block';
+
+            }
+
         }
-        
-        let loginForm= document.getElementById('loginForm').addEventListener("submit",async(e)=>{
+
+
+        // =====================================
+        // PAGE INITIALIZATION
+        // =====================================
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            AuthCheck();
+
+            // If already logged in, redirect to dashboard
+            if (localStorage.getItem('accessToken')) {
+                window.location.replace('./index.html');
+                return;
+            }
+
+        });
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById('logoutButton').addEventListener('click', function () {
+
+            localStorage.removeItem('accessToken');
+
+            AuthCheck();
+
+            window.location.replace('./login.html');
+
+        });
+
+
+        // =====================================
+        // LOGIN
+        // =====================================
+
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+
             e.preventDefault();
-            document.getElementById('loginButton').innerText ="Login...."
-            let email = document.getElementById('email').value
-            let password = document.getElementById('password').value;
-            let errors = document.getElementsByClassName('error')
-            
-            Array.from(errors).forEach(element => {
-              let attrId =   element.getAttribute('id')
-              document.getElementById(attrId).innerText =''   
+
+            const email = document.getElementById('email').value.trim();
+
+            const password = document.getElementById('password').value;
+
+            const loginButton = document.getElementById('loginButton');
+
+            const loginError = document.getElementById('login-error');
+
+            const loginSuccess = document.getElementById('login-success');
+
+
+            // Clear previous errors
+            document.querySelectorAll('.error').forEach(element => {
+                element.innerText = '';
             });
-            if(!email.trim()){
-                document.getElementById('email-error').innerText ="Email is required!";
-                document.getElementById('loginButton').innerText ="Log In"
-                return 
-            }
-             if(!password.trim()){
-                document.getElementById('password-error').innerText ="Password is required!";
-                document.getElementById('loginButton').innerText ="Log In"
-                return
+
+            loginSuccess.innerText = '';
+
+
+            // Validation
+            if (!email) {
+
+                document.getElementById('email-error').innerText = 'Email is required!';
+
+                return;
+
             }
 
-            try{
-                let payload ={
-                        "email":email,
-                        "password":password
-                    }
-                let baseUrl ='http://localhost:9000'
-                let loginInfo =  await fetch(baseUrl+'/api/user/login',{
-                    method:"POST",
-                    credentials:"include",
-                    body:JSON.stringify(payload),
-                    headers:{
-                        "Content-Type":"application/json"
-                    }
-                })
-                let loginRes = await loginInfo.json();
-               
+            if (!password.trim()) {
 
-                if(loginInfo.status != 200){
-                    document.getElementById('login-error').innerText = loginRes.message;
-                    document.getElementById('loginButton').innerText ="Log In"
-                    return 
+                document.getElementById('password-error').innerText = 'Password is required!';
+
+                return;
+
+            }
+
+
+            try {
+
+                loginButton.disabled = true;
+
+                loginButton.innerText = 'Signing In...';
+
+
+                const payload = {
+                    email: email,
+                    password: password
+                };
+
+
+                const baseUrl = 'http://localhost:9000';
+
+                const response = await fetch(baseUrl + '/api/user/login', {
+
+                    method: 'POST',
+
+                    credentials: 'include',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify(payload)
+
+                });
+
+
+                const loginRes = await response.json();
+
+
+                if (!response.ok) {
+
+                    loginError.innerText = loginRes.message || 'Invalid email or password!';
+
+                    return;
+
                 }
-                if(loginInfo.status == 200){
-                    document.getElementById('login-success').innerText = loginRes.message;
-                    localStorage.setItem('accessToken',loginRes.accessToken) // setting session
-                    window.location.href= window.location.href;
+
+
+                if (!loginRes.accessToken) {
+
+                    loginError.innerText = 'Login response does not contain an access token.';
+
+                    return;
+
                 }
 
 
-                
+                // Store access token
+                localStorage.setItem('accessToken', loginRes.accessToken);
 
-            }catch(err){
+
+                loginSuccess.innerText = loginRes.message || 'Login successful!';
+
+
+                // Redirect to dashboard
+                setTimeout(() => {
+
+                    window.location.replace('./index.html');
+
+                }, 500);
+
+
+            } catch (error) {
+
+                console.error('Login Error:', error);
+
+                loginError.innerText = 'Unable to connect to server. Please try again.';
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loginButton.innerText = 'Sign In';
 
             }
-        })
+
+        });
+
     </script>
-  </div>
 
 </body>
 </html>

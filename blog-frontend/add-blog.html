@@ -13,10 +13,89 @@
         .error{
             color: red;
         }
+         .main-header {
+            background: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        .navbar-brand {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .checkAuth{
+            display: none;
+        }
+        .navbar-nav .nav-link {
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .header-btn {
+            background: #2563eb;
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .header-btn:hover {
+            background: #1d4ed8;
+            color: #fff;
+        }
     </style>
     
   </head>
   <body>
+     <header class="main-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                PARI.
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav mx-auto">
+                    
+                    <li class="nav-item checkAuth">
+                        <a class="nav-link" href="http://127.0.0.1:5500/blog-frontend/">ALL BLOGS</a>
+                    </li>
+                    <li class="nav-item checkAuth">
+                        <a class="nav-link" href="http://127.0.0.1:5500/blog-frontend/add-blog.html">ADD BLOGS</a>
+                    </li>
+                    
+                </ul>
+                
+
+                <div id="loggedIn">
+                    <a href="#" class="header-btn" onclick="logout()">Logout</a>
+                    
+                </div>
+                <div id="notLoggedIn">
+                    <a href="#" class="header-btn">Login</a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>
     <div class="container mt-5">
         <form id="blogForm" enctype="multipart/form-data">
                     <div class="form-group">
@@ -52,9 +131,19 @@
        
         </form>
 </div>
+<script  src="./helpers/auth-check.js"></script>
+
      <script src="https://cdn.tiny.cloud/1/src75j1a560alr91je61jc0voz3dkohxktysr03ib929rtfy/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
 
 <script>
+     window.onload = function(){
+       AuthCheck()
+       if(!localStorage.getItem("accessToken")){
+        window.location.href ='/blog-frontend/login.html';
+       }
+    
+
+    }
   tinymce.init({
     selector: 'textarea',
     plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
@@ -62,7 +151,7 @@
   });
 
  let blogtitle = document.getElementById('blog-title')
- let baseUrl  ='http://localhost:9000/api/blogs'
+ let baseUrl1  ='http://localhost:9000/api/blogs'
   blogtitle.addEventListener('keyup',(e)=>{
     let slug  = e.target.value;
     if (blogtitle.value.trim() ==''){
@@ -132,7 +221,7 @@
     //         body:description // because here body is the params accepted by backend server , if we use description so server will not able to identify it because it requires body as params
     //     })
     //  store the blog here
-   let response =  await fetch(baseUrl+'/store',{
+   let response =  await fetch(baseUrl1+'/store',{
         'method':"POST",
         'body':formData // fetch expects the request body under `body`, not `payload`   // comment 2 : note for pari you have send formdata while dealing with image
     })

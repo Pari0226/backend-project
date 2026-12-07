@@ -153,9 +153,14 @@
                     </li>
                     
                 </ul>
+                
 
-                <div>
-                    <a href="#" class="header-btn">Get Started</a>
+                <div id="loggedIn">
+                    <a href="#" class="header-btn" onclick="logout()">Logout</a>
+                    
+                </div>
+                <div id="notLoggedIn">
+                    <a href="#" class="header-btn">Login</a>
                 </div>
 
             </div>
@@ -173,9 +178,14 @@
     </div>
 
 </div>
-<script src="./helpers/auth-check.js"></script>
+<script  src="./helpers/auth-check.js"></script>
 
 <script>
+    window.onload = function(){
+       AuthCheck()
+    }
+    
+    
     let blogsHtmlElement = document.getElementsByClassName('blogs');
     window.addEventListener('load',async(e)=>{
 
@@ -244,11 +254,9 @@
             console.log("err",err)
         }
 
-       
-
-
-
     })
+
+
 
 </script>
 </body>

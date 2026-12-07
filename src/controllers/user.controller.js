@@ -10,6 +10,7 @@ import {
 } from "../utilities/jwt.utility.js";
 import { COOKIES_OPTION } from "../utilities/cookies.utility.js";
 import loginValidator from "../validations/auth/login.validation.js";
+import { sendLoginMail } from "../services/email.service.js";
 
 export async function signUp(req, res) {
   try {
@@ -177,6 +178,9 @@ export async function login(req, res) {
       ...COOKIES_OPTION,
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
+
+    // now send mail to the pari 
+    await sendLoginMail(checkEmail.name,'singhpari94533@gmail.com');
     return res.status(200).json({
       status: true,
       message: "user logged in successfully!",
@@ -256,4 +260,26 @@ export async function getAccessToken(req, res) {
       error: err,
     });
   }
+}
+
+
+export async function logout(req,res){
+  try{
+    // removed refreshtoken from cookies 
+    await res.clearCookie("refreshToken");
+    console.log(req.cookie?.refreshToken,"refreshToken")
+    return res.status(200).json({
+      "status":true,
+      "message":"User logged out successfully!"
+    })
+
+  }catch(err){
+    console.log(err, "error");
+    return res.status(500).json({
+      status: false,
+      message: "something went wrong",
+      error: err,
+    });
+  }
+
 }
