@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f3f4f6;
+        }
+
+        .main-header {
+            background: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .navbar-brand {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .checkAuth {
+            display: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .header-btn {
+            background: #2563eb;
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .header-btn:hover {
+            background: #1d4ed8;
+            color: #fff;
+        }
+
+
+        .login-container {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .login-container h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #111827;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .options a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .signup-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .error {
+            color: red;
+            font-size: 16px;
+        }
+
+        .success {
+            color: green;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="login-container">
+        <h2>Sign In</h2>
+        <form action="/login" method="POST" id="LoginForm">
+            <div class="form-group">
+                <label for="email">Email or Username</label>
+                <input type="text" id="email" name="email" placeholder="Enter your email">
+                <span id="email-error" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password">
+                <span id="password-error" class="error"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Log In</button>
+            <span id="login-error" class="error"></span>
+            <span id="login-success" class="success"></span>
+        </form>
+
+        <div class="signup-link">
+            Don't have an account? <a href="#">Sign up</a>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    // login must happen on localhost, otherwise the refreshToken cookie is not saved
+    if (location.hostname === '127.0.0.1') {
+        location.replace(location.href.replace('127.0.0.1', 'localhost'));
+    }
+
+    if (localStorage.getItem('accessToken')) {
+        window.location.href = 'http://localhost:5500/blog-frontend/';
+
+    }
+
+    const LoginForm = document.getElementById("LoginForm");
+
+    LoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        //alert("Form submission prevented successfully!");
+
+        let email = document.getElementById("email").value
+        let password = document.getElementById("password").value
+        let errors = document.getElementsByClassName("error")
+
+        //error message display----------------------------
+
+        Array.from(errors).forEach(element => {
+            document.getElementById(element.getAttribute('id')).innerText = ''
+        });
+
+        if (!email.trim()) {
+            let email_error = document.getElementById('email-error')
+            email_error.innerHTML = 'Email is required !'
+            return
+        }
+
+        if (!password.trim()) {
+            let password_error = document.getElementById('password-error')
+            password_error.innerHTML = 'Password is required !'
+            return
+        }
+
+        //fetching infoo----------------------
+
+
+
+        try {
+            let login_success = document.getElementById('login-success')
+            login_success.innerText = null;
+
+            let payload = JSON.stringify({
+                email,
+                password
+            })
+
+            let baseURL = 'http://localhost:9000'
+
+            let response = await fetch(baseURL + '/user/login', {
+                'method': 'POST',
+                'credentials': 'include',
+                'headers': { "Content-type": 'application/json' },
+                'body': payload
+            })
+
+            let loginRes = await response.json()
+            if (response.status !== 200) {
+                document.getElementById('login-error').innerText = loginRes.message
+                return
+            }
+            if (response.status == 200) {
+                document.getElementById('login-success').innerText = loginRes.message
+                localStorage.setItem('accessToken', loginRes.accessToken)
+                window.location.href = window.location.href
+            }
+
+
+        }
+        catch (err) {
+            console.log(err)
+        }
+
+    });
+
+
+
+
+</script>
+
+</html>

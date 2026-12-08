@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+blog-frontend/node_modules/
+
+# Secrets (never push these)
+.env
+
+# Editor settings
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
